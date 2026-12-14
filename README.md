@@ -5,6 +5,7 @@ v2rayN Connection
 Run script to get VLESS information for the deployed VPN VM:
 az vm run-command invoke -g vpn-test-rg -n vpn-japanwest-vm --command-id RunShellScript --scripts 'sudo cat /opt/xray/client-info.txt' --query 'value[0].message' -o tsv
 
+
 Result example:
 <img width="674" height="536" alt="image" src="https://github.com/user-attachments/assets/3385a49a-1a9d-4d99-90b3-65d1ae262631" />
 
