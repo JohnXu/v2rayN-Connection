@@ -1,5 +1,5 @@
 # v2rayN-Connection
-v2rayN Connection
+v2rayN Connection, download client please visit https://github.com/2dust/v2rayN
 
 1. ready VM on azure with deploy-vpn.pa1, this script give some example name (resource group name, instances of VM related)
 
