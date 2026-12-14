@@ -8,6 +8,7 @@ az vm run-command invoke -g vpn-test-rg -n vpn-japanwest-vm --command-id RunShel
 
 
 Result example:
+
 <img width="674" height="536" alt="image" src="https://github.com/user-attachments/assets/3385a49a-1a9d-4d99-90b3-65d1ae262631" />
 
 3. They will be applied to VLESS on v2rayN
