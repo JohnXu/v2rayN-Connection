@@ -3,8 +3,12 @@ v2rayN Connection, download client please visit https://github.com/2dust/v2rayN
 
 1. ready VM on azure with deploy-vpn.pa1, this script give some example name (resource group name, instances of VM related)
 
+   Tip: the `deploy-vpn-vm` agent skill (`.github/skills/deploy-vpn-vm`) walks you through choosing Location, VmSize and ResourceGroup with live options from Azure. Just ask Copilot to "deploy the VPN VM".
+
 2. Run script to get VLESS information for the deployed VPN VM:
-az vm run-command invoke -g vpn-test-rg -n vpn-japanwest-vm --command-id RunShellScript --scripts 'sudo cat /opt/xray/client-info.txt' --query 'value[0].message' -o tsv
+az vm run-command invoke -g <your-resource-group> -n vpn-<location>-vm --command-id RunShellScript --scripts 'sudo cat /opt/xray/client-info.txt' --query 'value[0].message' -o tsv
+
+   (`<your-resource-group>` is the group you deployed to, `vpn-<location>-rg` by default. The deployment skill prints this command with the real names filled in.)
 
 
 Result example:
