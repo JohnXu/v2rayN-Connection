@@ -54,7 +54,7 @@ The script creates billable resources and prints a VLESS link, so confirm before
    powershell -NoProfile -File .github\skills\deploy-vpn-vm\scripts\deploy-vpn.ps1 -Location japanwest -VmSize Standard_B2ts_v2 -ResourceGroup vpn-japanwest-rg
    ```
 
-   The script validates, deploys, then polls up to 20 × 15 s for `/opt/xray/client-info.txt` and prints it.
+   The script validates, deploys, then polls up to 20 × 15 s for `/opt/xray/client-info.txt`. When it is ready, the script prints, in this order: the raw client info, the v2rayN settings table, and the follow-up commands (re-read command, Key Vault, SSH key).
 
 7. **Create the cost alert(s)** chosen in step 5. The resource group alert only after the deployment succeeded, because the group must exist; the subscription alert does not depend on the deployment.
 
@@ -67,19 +67,15 @@ The script creates billable resources and prints a VLESS link, so confirm before
 
    They create or update `subscription-credit-budget` (whole subscription) and `vpn-monthly-budget` (that group); both are monthly on actual spend. If one fails (for example missing permission to create budgets), report the error, say the VPN itself is deployed and working, and offer to retry or skip. Never roll back the deployment because of it.
 
-8. **Hand over the result.** The deploy script prints the raw `client-info.txt`. Save that output, then render the v2rayN settings table from it:
+8. **Hand over the result.** Do not re-run the formatter: relay the v2rayN settings table that `deploy-vpn.ps1` just printed.
 
-   ```powershell
-   $info | powershell -NoProfile -File .github\skills\deploy-vpn-vm\scripts\Format-ClientInfo.ps1 -Alias vpn-<Location>-reality
-   ```
-
-   - Show the table to the user (fields: Alias, Address, Port, UUID, Flow, Encryption, Transport protocol, TLS, SNI, Fingerprint, Public Key, Short Id, Spider X) so they can type the values into v2rayN's VLESS server dialog. Also show the raw VLESS link if the output has one, for import from the clipboard.
+   - Show the table to the user (fields: Alias, Address, Port, UUID, Flow, Encryption, Transport protocol, TLS, SNI, Fingerprint, Public Key, Short Id, Spider X) so they can type the values into v2rayN's VLESS server dialog. Also show the raw VLESS link from the output, for import from the clipboard.
    - UUID, Public Key and Short Id are credentials: show them once, and tell the user not to commit or paste them elsewhere.
-   - If the script errors with missing fields, show the raw text it prints and map the values by hand.
+   - If the output says the settings table could not be built, map the values from the raw text by hand.
    - Then give the v2rayN steps from `README.md`: enable the Mixed Port (e.g. `10808`) and point VS Code's proxy at `127.0.0.1:10808`.
-   - If polling timed out, the VM is still being set up: run the command printed by `Show-AccessInfo.ps1` (below) until it returns the client info.
+   - If polling timed out (the script ended with an error and printed no table), the VM is still being set up: run `Show-AccessInfo.ps1` (step 9) and re-run its re-read command until it returns the client info, then render the table with `$info | powershell -NoProfile -File .github\skills\deploy-vpn-vm\scripts\Format-ClientInfo.ps1 -Alias vpn-<Location>-reality`.
 
-9. **Show the follow-up commands.** Run this with the resource group and VM name actually used in this run (the chosen or custom group, never an example name) and show its output to the user as is:
+9. **Relay the follow-up commands.** The script also printed these with the real resource group and VM name; show them to the user as is. Only when the script did not print them (the timeout case above), run this with the resource group and VM name actually used in this run (never an example name):
 
    ```powershell
    powershell -NoProfile -File .github\skills\deploy-vpn-vm\scripts\Show-AccessInfo.ps1 -ResourceGroup <actual-rg> -VmName vpn-<Location>-vm

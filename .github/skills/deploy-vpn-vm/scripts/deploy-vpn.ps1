@@ -70,6 +70,16 @@ for ($i = 1; $i -le 20; $i++) {
         --query 'value[0].message' -o tsv 2>$null
     if ($LASTEXITCODE -eq 0 -and $info) {
         $info
+
+        Write-Host "`nv2rayN client settings:"
+        try {
+            & (Join-Path $PSScriptRoot 'Format-ClientInfo.ps1') -Text $info -Alias "vpn-$Location-reality"
+        } catch {
+            Write-Warning "Could not build the settings table: $(($_.Exception.Message -split ' Raw text follows')[0]) Use the raw values above."
+        }
+
+        Write-Host ''
+        & (Join-Path $PSScriptRoot 'Show-AccessInfo.ps1') -ResourceGroup $ResourceGroup -VmName $VmName
         return
     }
     Write-Host "Not ready yet ($i/20)."
