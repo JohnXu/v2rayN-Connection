@@ -24,5 +24,5 @@ Result example:
 5. VSCode setting should work with proxy from previous local endpoint
 <img width="1115" height="760" alt="image" src="https://github.com/user-attachments/assets/42906984-1e1e-42ff-a60f-0d7a9168cdfd" />
 
-6. v2rayN main panel will be like below, if you get they connected information, means you got it:
+6. v2rayN main panel will be like below, if you get the connected information, means you got it:
 <img width="1211" height="765" alt="image" src="https://github.com/user-attachments/assets/de0d46c5-a8a9-4457-9d2b-44b53ae9eae5" />
